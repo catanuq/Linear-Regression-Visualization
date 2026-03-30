@@ -29,31 +29,20 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            pbLine = new PictureBox();
             btnRotate = new Button();
             timer = new System.Windows.Forms.Timer(components);
             pnlAxis = new Panel();
-            ((System.ComponentModel.ISupportInitialize)pbLine).BeginInit();
-            pnlAxis.SuspendLayout();
+            lblStatus = new Label();
+            backgroundWorker1 = new System.ComponentModel.BackgroundWorker();
+            txtboxInput = new TextBox();
+            lblInput = new Label();
+            lblN = new Label();
             SuspendLayout();
-            // 
-            // pbLine
-            // 
-            pbLine.Anchor = AnchorStyles.None;
-            pbLine.BackColor = Color.Transparent;
-            pbLine.BackgroundImageLayout = ImageLayout.None;
-            pbLine.Image = Properties.Resources.line2;
-            pbLine.Location = new Point(0, 418);
-            pbLine.Name = "pbLine";
-            pbLine.Size = new Size(500, 5);
-            pbLine.SizeMode = PictureBoxSizeMode.AutoSize;
-            pbLine.TabIndex = 0;
-            pbLine.TabStop = false;
             // 
             // btnRotate
             // 
             btnRotate.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
-            btnRotate.Location = new Point(703, 355);
+            btnRotate.Location = new Point(785, 558);
             btnRotate.Name = "btnRotate";
             btnRotate.Size = new Size(85, 47);
             btnRotate.TabIndex = 1;
@@ -68,35 +57,83 @@
             // pnlAxis
             // 
             pnlAxis.Anchor = AnchorStyles.None;
-            pnlAxis.BackgroundImage = Properties.Resources.axiss;
+            pnlAxis.BackColor = Color.Transparent;
             pnlAxis.BackgroundImageLayout = ImageLayout.Stretch;
-            pnlAxis.Controls.Add(pbLine);
-            pnlAxis.Location = new Point(126, 12);
+            pnlAxis.BorderStyle = BorderStyle.FixedSingle;
+            pnlAxis.Location = new Point(12, 12);
             pnlAxis.Name = "pnlAxis";
-            pnlAxis.Size = new Size(550, 426);
+            pnlAxis.Padding = new Padding(20);
+            pnlAxis.Size = new Size(754, 629);
             pnlAxis.TabIndex = 2;
+            pnlAxis.Paint += pnlAxis_Paint;
+            // 
+            // lblStatus
+            // 
+            lblStatus.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            lblStatus.BackColor = Color.Transparent;
+            lblStatus.Location = new Point(764, 22);
+            lblStatus.Name = "lblStatus";
+            lblStatus.Size = new Size(106, 79);
+            lblStatus.TabIndex = 3;
+            lblStatus.Text = "Regression: Not Started";
+            lblStatus.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // txtboxInput
+            // 
+            txtboxInput.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            txtboxInput.Location = new Point(778, 439);
+            txtboxInput.Name = "txtboxInput";
+            txtboxInput.Size = new Size(92, 27);
+            txtboxInput.TabIndex = 4;
+            txtboxInput.TextAlign = HorizontalAlignment.Center;
+            txtboxInput.KeyDown += txtboxInput_KeyDown;
+            // 
+            // lblInput
+            // 
+            lblInput.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            lblInput.AutoSize = true;
+            lblInput.Location = new Point(797, 416);
+            lblInput.Name = "lblInput";
+            lblInput.Size = new Size(58, 20);
+            lblInput.TabIndex = 5;
+            lblInput.Text = "Input n:";
+            // 
+            // lblN
+            // 
+            lblN.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
+            lblN.Location = new Point(778, 479);
+            lblN.Name = "lblN";
+            lblN.Size = new Size(92, 63);
+            lblN.TabIndex = 6;
+            lblN.Text = "Current n: 10";
+            lblN.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(882, 653);
+            Controls.Add(lblN);
+            Controls.Add(lblInput);
+            Controls.Add(txtboxInput);
+            Controls.Add(lblStatus);
             Controls.Add(pnlAxis);
             Controls.Add(btnRotate);
             Name = "Form1";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Linear Regression";
-            ((System.ComponentModel.ISupportInitialize)pbLine).EndInit();
-            pnlAxis.ResumeLayout(false);
-            pnlAxis.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
-
-        private PictureBox pbLine;
         private Button btnRotate;
         private System.Windows.Forms.Timer timer;
         private Panel pnlAxis;
+        private Label lblStatus;
+        private System.ComponentModel.BackgroundWorker backgroundWorker1;
+        private TextBox txtboxInput;
+        private Label lblInput;
+        private Label lblN;
     }
 }
